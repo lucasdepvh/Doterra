@@ -1,0 +1,80 @@
+<% javascript 'requests/form' %>
+
+<%= form_with(model: @request, local: true) do |form| %>
+  <div class="form-group row">
+    <div class="col-md-5">
+      <label for="user_state">Categoria do Produto: </label>*
+      <%= form.collection_select :category_id, Category.all, :id, :description, {include_blank: 'Selecione a Categoria'},
+                                 class: 'form-control  select2', data: {url: category_products_path("id")}, disabled: params[:action] != 'edit' ? false : true %>
+    </div>
+    <div class="col-md-5">
+      <label for="user_state">Produto: </label>*
+      <%= form.select :product_id, {}, {include_blank: true}, class: 'form-control select2', placeholder: "Selecione um Produto", disabled: params[:action] != 'edit' ? false : true %>
+    </div>
+
+    <div class="col-md-2">
+      <div class="form-group">
+        <label for="user_state">Quantidade: </label>
+        <%= form.number_field :amount, class: "form-control" %>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-group row">
+    <div class="col-md-8">
+
+      <label for="user_state">Cliente: </label>*
+      <%= form.collection_select :client_id, Client.where(user_id: current_user).all, :id, :name, {include_blank: 'Selecione o Cliente'}, class: 'form-control  select2' %>
+    </div>
+    <div class="col-md-4">
+      <div class="form-group">
+        <label for="user_state">Data do Pedido: </label>
+        <%= form.text_field :date_billed, as: :string, class: 'form-control  datetime', placeholder: "___/___/___", value: Time.now, disabled: true %>
+      </div>
+    </div>
+  </div>
+
+  <!--    <div class="col-md-2">-->
+  <!--      <div class="form-group">-->
+  <!--        <div class="toggle-flip">-->
+  <!--          <label style="margin-top: 10px"> Status :-->
+  <!--            <input type="checkbox" name="request[status]" <%#= "checked" if @request.status? %>><span class="flip-indecator" data-toggle-on="ON" data-toggle-off="OFF"></span>-->
+  <!--          </label>-->
+  <!--        </div>-->
+  <!--      </div>-->
+  <!--    </div>-->
+  <% if params[:action] == 'new' %>
+    <div class="form-group row">
+      <div class="col-md-12">
+        <label for="user_state">Observação: </label>
+        <%= form.text_field :description, class: "form-control" %>
+      </div>
+    </div>
+  <% end %>
+
+  <% if params[:action] == 'edit' %>
+    <div class="form-group row">
+      <div class="col-md-12">
+        <label for="user_state">Observação: </label>
+        <%= form.text_field :description, class: "form-control", disabled: true %>
+      </div>
+    </div>
+  <% end %>
+
+
+  <% if params[:action] == 'new' %>
+    <div class="text-center">
+      <%= form.button class: "btn btn-success" do %>
+        <i class="fa fa-check-circle"> Cadastrar </i>
+        </div>
+      <% end %>
+  <% end %>
+
+  <% if params[:action] == 'edit' %>
+    <div class="text-center">
+      <%= form.button class: "btn btn-success" do %>
+        <i class="fa fa-check-circle"> Atualizar </i>
+        </div>
+      <% end %>
+  <% end %>
+<% end %>

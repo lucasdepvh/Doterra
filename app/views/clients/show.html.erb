@@ -1,0 +1,105 @@
+<p id="notice"><%= notice %></p>
+<div class="container py-3">
+  <div class="row">
+    <div class="col-12 mx-auto">
+      <div id="pay-invoice" class="card">
+        <div class="card-body">
+          <div class="card-title">
+            <div class="pull-right">
+              <%= link_to clients_path, class: "btn btn-primary" do %>
+                <i class="fa fa-arrow-left"> Voltar </i>
+              <% end %>
+            </div>
+            <h3 class="text-center">Cliente <%= @client.name %></h3>
+          </div>
+          <hr>
+          <div class="row">
+            <div class="col-md-4">
+              <div class="form-group">
+                <label>NOME: </label>
+                <input class="form-control" value="<%= @client.name %>" disabled>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="form-group">
+                <label>CPF: </label>
+                <input class="form-control" value="<%= @client.cpf %>" disabled>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="form-group">
+                <label>EMAIL: </label>
+                <input class="form-control" value="<%= @client.email %>" disabled>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="row">
+            <div class="col-md-4">
+              <div class="form-group">
+                <label>TELEFONE: </label>
+                <input class="form-control" value="<%= @client.phone %>" disabled>
+              </div>
+            </div>
+
+
+            <div class="col-md-4">
+              <div class="form-group">
+                <label>Data de aniversario: </label>
+                <input class="form-control" value="<%= @client.birth %>" disabled>
+              </div>
+            </div>
+          </div>
+
+          <h6>Dados de Endereço</h6>
+          <hr>
+          <div class="row">
+            <div class="col-md-4">
+              <div class="form-group">
+                <label>CIDADE: </label>
+                <input class="form-control" value="<%= @client.city %>" disabled>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="form-group">
+                <label>Cep: </label>
+                <input class="form-control" value="<%= @client.cep %>" disabled>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="form-group">
+                <label>RUA: </label>
+                <input class="form-control" value="<%= @client.street %>" disabled>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-4">
+              <div class="form-group">
+                <label>BAIRRO: </label>
+                <input class="form-control" value="<%= @client.neighborhood %>" disabled>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="form-group">
+                <label>COMPLEMENTO: </label>
+                <input class="form-control" value="<%= @client.complemento %>" disabled>
+              </div>
+            </div>
+          </div>
+          <div class="text-center">
+            <div class="form-group">
+              <%= link_to listing_by_clients_path(@client.id) , class: "btn btn-primary" do %>
+                <i class="fa fc-agenda-view"> Pedidos realizados </i>
+              <% end %>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

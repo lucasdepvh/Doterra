@@ -1,0 +1,45 @@
+<div class="tile">
+  <div class="pull-right">
+    <%= link_to listing_user_path, class: "btn btn-primary" do %>
+      <i class="fa fa-arrow-left"> Voltar </i>
+    <% end %>
+  </div>
+
+  <h2 class="title-title text-center">Historico de pagamento de <%= @user_name.name %> </h2>
+  <div class="clearfix"></div>
+  <br>
+  <div class="col-md-12">
+    <table class="table table-sm text-center">
+      <thead>
+      <tr class="text-center">
+        <th>Nome</th>
+        <%# <th>Dia de pagamento</th> %>
+        <th>Pagou?</th>
+        <th>Data do pagamento</th>
+      </tr>
+      </thead>
+      <tbody>
+      <% @user.each do |h| %>
+        <tr class="text-center">
+          <td><%= h.user.name %></td>
+          <%# <td>Dia <%= h.user.day_payment %></td> 
+          <%# <% if h.billed == true %> 
+            <%# <td> %>
+              <%# Pago %>
+            <%# </td> %>
+          <%# <% else %> 
+            <%# <td> %>
+              <%# Não pago %>
+            <%# </td> %>
+          <%# <% end %> 
+          <%# <% if h.payment_day.present? %> 
+            <%# <td><%= h.payment_day</td> %>
+          <%# <% else %>
+            <%# <td>Não pago</td> %>
+          <%# <% end %>
+        </tr>
+      <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

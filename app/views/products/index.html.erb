@@ -1,0 +1,68 @@
+<div class="container py-3">
+  <div class="row ">
+    <div class="col-12 col-sm-8 col-md-12 mx-auto">
+      <div id="pay-invoice" class="card">
+        <div class="card-body">
+          <div class="card-title">
+            <h3 class="text-center">Listagem geral de produtos</h3>
+            <%= search_form_for @q do |f| %>
+              <div class="pull-right">
+                <div class="form-group ">
+                  <%= f.text_field :name_cont, placeholder: 'Buscar por Produtos' %>
+                  <button type="submit" class="btn btn-primary ">
+                    <i class="fa fa-search"></i>
+                  </button>
+                </div>
+              </div>
+            <% end %>
+
+            <div class="panel-body">
+              <div class="col-xs-12">
+                <table class="table table-striped ">
+                  <thead>
+                  <tr>
+                    <th>Produto</th>
+                    <th>Preço</th>
+                    <th>Categoria</th>
+                    <th>ML<th>
+                    <th class="text-center">Ação</th>
+                  </tr>
+                  </thead>
+
+                  <tbody>
+                  <% @products.each do |product| %>
+                    <% if product_exist_on_catalog(product.id) %>
+                    <% else %>
+                      <tr>
+                        <td><%= product.name %></td>
+                        <td><%= number_to_currency_br(product.price) %></td>
+                        <td><%= Category.find(product.category_id).description %></td>
+                        <td><%= product.description%><td>
+                        <td class="text-center">
+                          <% if current_user.type_user_id == 1 %>
+                            <%= link_to edit_product_path(product), class: "btn btn-sucess" do %>
+                              <i class="fa fa-pencil-square-o" , style=" margin-right: auto;"></i>
+                            <% end %>
+                            <%= link_to product, method: :delete, class: "btn btn-danger" do %>
+                              <i class="fa fa-trash" style=" margin-right: auto;"></i>
+                            <% end %>
+                          <% else %>
+
+                            <%= link_to update_add_catalog_path(product), class: "btn btn-success", method: "post", title: 'Adicionar Catálogo' do %>
+                              <i class="fas fa-plus"></i>
+                            <% end %>
+                          <% end %>
+                        </td>
+                      </tr>
+                    <% end %>
+                  <% end %>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+     
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,88 @@
+<%= javascript_include_tag 'stock', 'data-turbolinks-track': 'reload' %>
+<div class="container py-3">
+  <div class="row ">
+    <div class="col-12 col-sm-8 col-md-12 mx-auto">
+      <div id="pay-invoice" class="card">
+        <div class="card-body">
+          <div class="card-title">
+            <h3 class="text-center">Meu catalogo</h3>
+            <div class="panel-body">
+              <div class="col-xs-12">
+                <table class="table table-condensed table-xxs ">
+                  <thead>
+                  <tr>
+                    <th>Nome</th>
+                    <th>Categoria</th>
+                    <th>Preço</th>
+                    <th>Descriçao ML <th>
+                    <th>Quantidade</th>
+                    <th class="text-center">Ação</th>
+                  </tr>
+                  </thead>
+
+                  <tbody>
+                  <% @catalogs.each do |catalog| %>
+                    <tr>
+                      <td><%= catalog.name %></td>
+                      <td><%= Category.find(catalog.category_id).description %></td>
+                      <td><%= number_to_currency_br(catalog.price) %></td>
+                      <td class= "text-center"><%= catalog.description%><td>
+                      <% if Stock.where(catalog_id: catalog.id).present? %>
+                        <% if Stock.where(catalog_id: catalog.id).take.quantities.to_i == 0 %>
+                          <td><span class="text-danger">Vazio</span></td>
+                        <% else %>
+                          <td><%= Stock.where(catalog_id: catalog.id).take.quantities %></td>
+                        <% end %>
+                      <% else %>
+                        <td><span class="text-danger">Vazio</span></td>
+                    <% end %>
+                      <td class="text-center"nowrap>
+                        <a class="btn btn-success text-light", title="Adicionar Quantidade", onclick="showmodal(<%= catalog.id %>)"><i class="fas fa-plus"></i></a>
+                        <%= link_to edit_product_catalog_path(catalog), class: "btn btn-primary" , title: 'Alterar Preço' do %>
+                          <i class="fas fa-dollar-sign"></i>
+                        <% end %>
+                        <%= link_to delete_catalogo_product_path(catalog.id), method: :delete, class: "btn btn-danger"  do  %>
+                          <i class="fas fa-trash"></i>
+                        <% end %>
+
+                      </td>
+                    </tr>
+                  <% end %>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+<!-- Button trigger modal -->
+
+
+<!-- Modal -->
+<div class=" text-center modal fade" id="put_stock" tabindex="-1" role="dialog" aria-labelledby="put_stock" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header ">
+        <h5 class="modal-title" id="exampleModalLabel">Adicionar nova quantidade no estoque</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="col-md-6" style="margin-left: 100px">
+          <label for="">Quantidade</label>
+          <input type="number" id="quantities" class="form-control">
+          <input type="text" id="product_id" class="form-control" hidden>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" data-dismiss="modal">Fechar</button>
+        <button type="button" class="btn btn-primary" id="inserir">Inserir</button>
+      </div>
+    </div>
+  </div>
+</div>

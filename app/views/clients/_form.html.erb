@@ -1,0 +1,103 @@
+<script>
+document.addEventListener('zipcode.error', function(e) {
+    alert('Invalid zipcode!!!')
+});
+</script>
+
+<%= form_with(model: client, local: true) do |form| %>
+  <div class="row">
+    <div class="col-md-4">
+      <div class="form-group">
+        <label for="user_state">Nome </label>*
+        <%= form.text_field :name, class: "form-control " %>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="form-group">
+        <label for="user_state">Cpf</label>
+        <%= form.text_field :cpf, class: "form-control cpf" %>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="form-group">
+        <label for="user_state">Email</label>
+        <%= form.text_field :email, class: "form-control" %>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-4">
+      <div class="form-group">
+        <label for="user_state">Telefone</label>*
+        <%= form.text_field :phone, class: "form-control phone_with_ddd ", placeholder: '(99)9 9999-9999' %>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="form-group">
+        <label for="user_state">Data de Nascimento</label>
+        <%= form.text_field :birth, as: :string, class: "form-control datetime date", placeholder: '__/__/____' %>
+      </div>
+    </div>
+  </div>
+
+  <h6>Dados de Endereço</h6>
+  <hr>
+
+  <div class="form-group row">
+    <div class="col-md-4">
+
+      <label for="user_state">Cidade</label>*
+      <%= form.collection_select :city_id, City.all, :id, :description, {include_blank: 'Selecione a Cidade'}, class: 'form-control  select2' %>
+    </div>
+
+    <div class="col-md-4">
+      <div class="form-group">
+        <label for="user_state">Cep</label>
+        <%= form.text_field :cep, data: {provider: :zipcode}, class: "form-control cep", placeholder: '00000-000' %>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="form-group">
+        <label for="user_state">Rua: </label>
+        <%= form.text_field :street, data: {provider: :street}, class: "form-control" %>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="form-group row">
+    <div class="col-md-4">
+      <label for="user_state">Bairro: </label>
+      <%= form.text_field :neighborhood, data: {provider: :neighborhood}, class: "form-control " %>
+    </div>
+
+    <div class="col-md-4">
+      <div class="form-group">
+        <label for="user_state">Complemento: </label>
+        <%= form.text_field :complemento, class: "form-control " %>
+      </div>
+    </div>
+  </div>
+
+  <% if params[:action] == 'new' %>
+    <div class="text-center">
+      <%= form.button class: "btn btn-success" do %>
+        <i class="fa fa-check-circle"> Cadastrar </i>
+        </div>
+      <% end %>
+  <% end %>
+
+  <% if params[:action] == 'edit' %>
+    <div class="text-center">
+      <%= form.button class: "btn btn-success" do %>
+        <i class="fa fa-check-circle"> Atualizar </i>
+        </div>
+      <% end %>
+  <% end %>
+<% end %>

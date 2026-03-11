@@ -1,0 +1,105 @@
+<%= javascript_include_tag 'consultants', 'data-turbolinks-track': 'reload' %>
+
+<div class="container py-3">
+  <div class="row">
+    <div class="col-12">
+      <div id="pay-invoice" class="card">
+        <div class="card-body">
+          <div class="card-title">
+            <div class="pull-right">
+              <%= link_to consultants_path, class: "btn btn-primary" do %>
+                <i class="fa fa-arrow-left"> Voltar </i>
+              <% end %>
+            </div>
+            <h3 class="text-center">Nova Consultora</h3>
+            <hr>
+            <div class="col-xs-12">
+              <div class="alert alert-info alert-styled-left alert-arrow-left alert-component">
+                <button type="button" class="close" data-dismiss="alert">
+                  <span>×</span><span class="sr-only">Close</span>
+                </button>
+                <p>* CAMPOS OBRIGATORIOS.</p>
+              </div>
+            </div>
+            <%= form_with(model: @user, url: create_consultants_user_path, local: true) do |form| %>
+
+              <div class="row">
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label for="user_state">Nome Completo: </label>*
+                    <%= form.text_field :name, class: "form-control" %>
+                  </div>
+                </div>
+
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label for="user_state">CPF: </label>*
+                    <%= form.text_field :cpf, class: "form-control cpf" %>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label for="user_state">Email: </label>*
+                    <%= form.text_field :email, class: "form-control" %>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label for="user_state">Telefone</label>*
+                    <%= form.text_field :phone, class: "form-control phone_with_ddd ", placeholder: '(99)9 9999-9999'  %>
+                  </div>
+                </div>
+              </div>
+              <h6>Dados de Endereço</h6>
+              <hr>
+              <div class="row">
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label for="user_state">Cidade: </label>*
+                    <%= form.collection_select :city_id, City.all, :id, :description, {include_blank: 'Selecione a Cidade'}, class: 'form-control select2' %>
+                  </div>
+                </div>
+
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label for="user_state">CEP: </label>*
+                    <%= form.text_field :cep, data: {provider: :zipcode}, class: "form-control cep" , placeholder: '00000-000' %>
+                  </div>
+                </div>
+
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label for="user_state">Rua: </label>*
+                    <%= form.text_field :addres, data: {provider: :street}, class: "form-control" %>
+                  </div>
+                </div>
+
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label for="user_state">Bairro: </label>*
+                    <%= form.text_field :neighborhood, data: {provider: :neighborhood}, class: "form-control" %>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label for="user_state">Complemento: </label>
+                    <%= form.text_field :complemento, class: "form-control " %>
+                  </div>
+                </div>
+              </div>
+              </div>
+              <div class="text-center">
+                <%= form.button class: "btn btn-success" do %>
+                  <i class="fa fa-check-circle"> Cadastrar </i>
+                <% end %>
+              </div>
+            <% end %>
+
+            </div>
+      </div>
+    </div>
+  </div>
+</div>
+

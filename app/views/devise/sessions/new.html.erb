@@ -1,0 +1,28 @@
+<section class="login-content">
+  <div class="logo">
+    <h1>doTERRA</h1>
+  </div>
+  <div class="login-box">
+      <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+      <div class="login-form">
+      <h3 class="login-head"><i class="fa fa-lg fa-fw fa-user"></i>LOGIN
+      </h3>
+        <div class="form-group">
+          <label class="control-label">CPF</label>
+          <%= f.text_field :cpf, autofocus: true, class: "form-control cpf" %>
+        </div>
+        <div class="form-group">
+          <label class="control-label">Senha</label>
+          <%= f.password_field :password, autocomplete: "current-password", class: "form-control" %>
+        </div>
+        <div class="form-group btn-container">
+          <%= f.button class: "btn btn-primary btn-block" do %>
+            Entrar
+          <% end %>
+        </div>
+      </div>
+  <% end %>
+  </div>
+</section>
+
+
